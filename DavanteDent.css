@@ -1,0 +1,321 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Roboto Slab", serif;
+  line-height: 1.4;
+  background: #f5f7fb;
+  color: #1f2a37;
+
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 400px;
+  padding: 18px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  position: relative;
+}
+
+header h1 {
+  text-align: center;
+  flex-grow: 1; /*para que el titulo ocupe el centro*/
+  margin: 0;
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: 0.2px;
+}
+
+header img {
+    height: 48px !important; /* El !important hace que la regla se aplique si o si */
+    width: auto;
+    position: absolute; /*asi saco la imagen del flujo normal */
+    right: 22px; /*la pego a la derecha */
+    max-width: 200px;        /* Para que no se ensanche mucho*/
+    object-fit: contain;
+}
+
+main {
+    min-height: 400px; /*asi el footer queda abajo*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.formularioCita,
+.tabla {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(31, 42, 55, 0.06);
+  padding: 18px;
+}
+
+.formularioCita h2,
+.tabla h2 {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+fieldset {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  background: #fbfdff;
+}
+
+legend {
+  padding: 0 8px;
+  font-weight: 650;
+  color: #0f172a;
+}
+
+/* En pantallas medianas, campos en columnas */
+@media (min-width: 860px) {
+  /* 2 columnas para el formulario */
+  form {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  /* Observaciones ocupa ancho completo */
+  fieldset:nth-of-type(3) {
+    grid-column: 1 / -1;
+  }
+
+  /* Botones a ancho completo */
+  .botones {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Labels e inputs */
+label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111827;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+
+/* Mensajes de error (tus <small>) */
+.error-msg {
+  display: block;
+  min-height: 16px; /* para que no “salte” el layout */
+  font-size: 12px;
+  color: #b91c1c;
+  margin-top: -6px;
+}
+
+/* Clase que pones desde JS */
+.input-error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14) !important;
+}
+
+/* Botonera */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+button {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 650;
+  transition: transform 90ms ease, filter 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+button:active { transform: translateY(1px); }
+
+/* Botones principales del formulario */
+#botonGuardar {
+  background: #2563eb;
+  color: #fff;
+}
+#botonGuardar:hover { filter: brightness(0.95); }
+
+#botonCancelar {
+  background: #f59e0b;
+  color: #111827;
+  border-color: rgba(0,0,0,0.08);
+}
+#botonCancelar:hover { filter: brightness(0.97); }
+
+#botonLimpiar {
+  background: #ffffff;
+  color: #111827;
+  border-color: #d1d5db;
+}
+#botonLimpiar:hover { background: #f3f4f6; }
+
+/* Tabla */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+/* Scroll horizontal si la tabla es muy ancha */
+.tabla {
+  overflow-x: auto;
+}
+
+thead th {
+  background: #406bd1;
+  color: #ffffff;
+  text-align: left;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 12px 10px;
+  position: sticky;
+  top: 0; /* se ve bien si hay scroll dentro */
+}
+
+tbody td {
+  padding: 10px 10px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 14px;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td {
+  background: #f9fafb;
+}
+
+/* Fila “dato vacio” */
+#filavacia td {
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Botones dentro de la tabla (Editar/Borrar) */
+tbody td button {
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+}
+
+tbody td button:hover {
+  background: #f3f4f6;
+}
+
+/* Primer botón = Editar (azul suave) */
+tbody td button:first-child {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+/* Segundo botón = Borrar (rojo suave) */
+tbody td button:last-child {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* Footer */
+footer {
+  margin-top: 16px;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  padding: 16px;
+}
+
+footer .contacto {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  color: #374151;
+}
+
+footer p {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Iconos redes */
+.linkedin,
+.instagram {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+  opacity: 0.9;
+}
+
+footer a:hover img {
+  opacity: 1;
+  transform: translateY(-1px);
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.navegacion {
+    text-align: center;
+    margin: 20px 0;
+    padding: 10px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+}
+
+.navegacion button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    cursor: pointer;
+    font-size: 25px;
+    font-family: 'Roboto Slab', serif;
+    font-weight: bold;
+    background-color: #2563eb;
+    color: white;
+}
